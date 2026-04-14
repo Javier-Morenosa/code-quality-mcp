@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "code-quality-mcp"
+version = "0.1.0"
+description = "MCP server for Python code quality analysis (flake8, mypy, McCabe, vulture)"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "flake8>=7.0.0",
+    "mypy>=1.0.0",
+    "vulture>=2.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-mccabe"]
+
+[project.scripts]
+code-quality-mcp = "code_quality_mcp.server:mcp.run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/code_quality_mcp"]
+
+[tool.hatch.envs.default]
+python = "3.11"

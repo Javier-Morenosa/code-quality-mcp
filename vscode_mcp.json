@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "code-quality": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-m", "code_quality_mcp.server"],
+      "env": {
+        "PYTHONPATH": "C:/Users/Usuario/Downloads/code-quality-mcp/src"
+      }
+    }
+  }
+}
